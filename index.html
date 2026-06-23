@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Study Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    color:#333;
+}
+
+header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    position:sticky;
+    top:0;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(to right,#2563eb,#06b6d4);
+    color:white;
+}
+
+.hero h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+section{
+    padding:60px 20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    margin-bottom:20px;
+    color:#1e3a8a;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e40af;
+}
+
+.result{
+    margin-top:15px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+footer{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+}
+
+nav ul{
+    flex-direction:column;
+    text-align:center;
+    margin-top:10px;
+}
+
+nav ul li{
+    margin:10px 0;
+}
+
+.hero h1{
+    font-size:30px;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">Student Study Hub</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#cgpa">CGPA Calculator</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<h1>Welcome to Student Study Hub</h1>
+<p>Learn, Calculate CGPA and Stay Organized.</p>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="card">
+<h2>About Us</h2>
+<p>
+Student Study Hub is a simple platform designed for students.
+It helps students manage academics and calculate their CGPA easily.
+The website is mobile-friendly, responsive and easy to use.
+</p>
+</div>
+</div>
+</section>
+
+<section id="cgpa">
+<div class="container">
+<div class="card">
+<h2>CGPA Calculator</h2>
+
+<input type="number" id="s1" placeholder="Semester 1 GPA">
+<input type="number" id="s2" placeholder="Semester 2 GPA">
+<input type="number" id="s3" placeholder="Semester 3 GPA">
+<input type="number" id="s4" placeholder="Semester 4 GPA">
+
+<button onclick="calculateCGPA()">Calculate CGPA</button>
+
+<div class="result" id="result"></div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="card">
+<h2>Contact Us</h2>
+
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Your Message"></textarea>
+
+<button>Send Message</button>
+
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Student Study Hub | Developed using Vibe Coding</p>
+</footer>
+
+<script>
+function calculateCGPA(){
+
+let s1=parseFloat(document.getElementById("s1").value)||0;
+let s2=parseFloat(document.getElementById("s2").value)||0;
+let s3=parseFloat(document.getElementById("s3").value)||0;
+let s4=parseFloat(document.getElementById("s4").value)||0;
+
+let cgpa=(s1+s2+s3+s4)/4;
+
+document.getElementById("result").innerHTML=
+"Your CGPA is : " + cgpa.toFixed(2);
+}
+</script>
+
+</body>
+</html>
